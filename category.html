@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Select Category</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Language and Theme Options -->
+
+<div class="top-right">
+
+<select id="language">
+
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="od">🟢 ଓଡ଼ିଆ</option>
+
+</select>
+
+
+<select id="theme">
+
+<option value="light">☀ Light</option>
+<option value="dark">🌙 Dark</option>
+
+</select>
+
+</div>
+
+
+
+
+
+<div class="category-container">
+
+
+<h1 id="title">
+Select Quiz Category
+</h1>
+
+
+
+<p id="subtitle">
+Choose your favorite category to begin the quiz.
+</p>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Category Buttons -->
+
+<button class="cat-btn"
+onclick="startQuiz('General Knowledge')"
+id="gk">
+
+🌍 General Knowledge
+
+</button>
+
+
+
+<button class="cat-btn"
+onclick="startQuiz('Computer Science')"
+id="cs">
+
+💻 Computer Science
+
+</button>
+
+
+
+
+<button class="cat-btn"
+onclick="startQuiz('Mathematics')"
+id="math">
+
+➗ Mathematics
+
+</button>
+
+
+
+
+<button class="cat-btn"
+onclick="startQuiz('Science')"
+id="science">
+
+🔬 Science
+
+</button>
+
+
+
+
+<button class="cat-btn"
+onclick="startQuiz('Hindi')"
+id="hindi">
+
+📖 Hindi
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<script src="js/category.js"></script>
+
+
+</body>
+
+</html>

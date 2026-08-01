@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Quiz System</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="top-right">
+
+    <select id="language">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="od">🟢 ଓଡ଼ିଆ</option>
+    </select>
+
+    <select id="theme">
+        <option value="light">☀ Light</option>
+        <option value="dark">🌙 Dark</option>
+    </select>
+
+</div>
+
+<div class="home-container">
+
+    <h1 id="title">📝 Online Quiz System</h1>
+
+    <p id="subtitle">
+        Test your knowledge with fun and interactive quizzes.
+        Choose your language and theme, then start your journey.
+    </p>
+
+    <div class="home-icon">
+        🎓
+    </div>
+
+    <button id="startBtn">
+        🚀 Start Quiz
+    </button>
+
+</div>
+
+<script>
+
+const savedTheme = localStorage.getItem("theme") || "light";
+const savedLanguage = localStorage.getItem("language") || "en";
+
+const language = document.getElementById("language");
+const theme = document.getElementById("theme");
+
+language.value = savedLanguage;
+theme.value = savedTheme;
+
+if(savedTheme === "dark"){
+    document.body.classList.add("dark");
+}
+
+const text = {
+
+    en:{
+        title:"📝 Online Quiz System",
+        subtitle:"Test your knowledge with fun and interactive quizzes. Choose your language and theme, then start your journey.",
+        button:"🚀 Start Quiz"
+    },
+
+    hi:{
+        title:"📝 ऑनलाइन क्विज़ सिस्टम",
+        subtitle:"मज़ेदार और इंटरैक्टिव क्विज़ के माध्यम से अपना ज्ञान बढ़ाएँ। भाषा और थीम चुनें, फिर क्विज़ शुरू करें।",
+        button:"🚀 क्विज़ शुरू करें"
+    },
+
+    od:{
+        title:"📝 ଅନଲାଇନ୍ କୁଇଜ୍ ସିଷ୍ଟମ୍",
+        subtitle:"ମଜାଦାର ଓ ଇଣ୍ଟରାକ୍ଟିଭ୍ କୁଇଜ୍ ମାଧ୍ୟମରେ ନିଜ ଜ୍ଞାନ ପରୀକ୍ଷା କରନ୍ତୁ। ଭାଷା ଓ ଥିମ୍ ବାଛି କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ।",
+        button:"🚀 କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ"
+    }
+
+};
+
+function updateLanguage(){
+
+    const lang = language.value;
+
+    document.getElementById("title").innerText =
+    text[lang].title;
+
+    document.getElementById("subtitle").innerText =
+    text[lang].subtitle;
+
+    document.getElementById("startBtn").innerText =
+    text[lang].button;
+
+}
+
+updateLanguage();
+
+language.addEventListener("change",function(){
+
+    localStorage.setItem("language",this.value);
+
+    updateLanguage();
+
+});
+
+theme.addEventListener("change",function(){
+
+    localStorage.setItem("theme",this.value);
+
+    if(this.value==="dark"){
+
+        document.body.classList.add("dark");
+
+    }else{
+
+        document.body.classList.remove("dark");
+
+    }
+
+});
+
+    document.getElementById("startBtn").addEventListener("click", function (){
+    window.location.href="category.html";
+
+});
+
+</script>
+
+</body>
+
+</html>
